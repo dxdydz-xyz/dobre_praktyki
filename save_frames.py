@@ -1,15 +1,12 @@
 import os
 import cv2
-import glob
 
-def save_selected_frames(video_path, frames_output_dir, frame_numbers):
-    """
-    Zapisuje wybrane klatki z video na podstawie listy numerów klatek.
+def resize_frame(frame, width, height):
+    """Resize a frame to the specified width and height."""
+    return cv2.resize(frame, (width, height))
 
-    :param video_path: Ścieżka do pliku video.
-    :param frames_output_dir: Folder do zapisu wybranych klatek.
-    :param frame_numbers: Lista numerów klatek do zapisania (list[int]).
-    """
+def save_selected_frames(video_path, frames_output_dir, frame_numbers, resize_to=None):
+    """Extract and save selected frames from a video file."""
     os.makedirs(frames_output_dir, exist_ok=True)
     cap = cv2.VideoCapture(video_path)
     frame_idx = 0
@@ -18,6 +15,8 @@ def save_selected_frames(video_path, frames_output_dir, frame_numbers):
         if not ret:
             break
         if frame_idx in frame_numbers:
+            if resize_to:
+                frame = resize_frame(frame, resize_to[0], resize_to[1])
             frame_path = os.path.join(frames_output_dir, f"{frame_idx:06d}.jpg")
             cv2.imwrite(frame_path, frame)
         frame_idx += 1
