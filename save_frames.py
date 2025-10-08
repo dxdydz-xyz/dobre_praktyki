@@ -3,6 +3,13 @@ import cv2
 import glob
 
 def save_selected_frames(video_path, frames_output_dir, frame_numbers):
+    """
+    Zapisuje wybrane klatki z video na podstawie listy numerów klatek.
+
+    :param video_path: Ścieżka do pliku video.
+    :param frames_output_dir: Folder do zapisu wybranych klatek.
+    :param frame_numbers: Lista numerów klatek do zapisania (list[int]).
+    """
     os.makedirs(frames_output_dir, exist_ok=True)
     cap = cv2.VideoCapture(video_path)
     frame_idx = 0
